@@ -1,0 +1,39 @@
+schema_version: 1
+id: CNP-0002
+title: "SecAlign: Defending Against Prompt Injection with Preference Optimization"
+source:
+  arxiv_id: "2410.05451"
+  version: v3
+  published: "2024-10-07"
+  venue: ACM CCS 2025
+kind: training
+failure_classes: [direct-prompt-injection, indirect-prompt-injection]
+layers: [model]
+lifecycle: [post-training]
+access: training-data
+compiles_to: [advice-only]
+summary: >
+  A fine-tuning defence. It builds a preference dataset of prompt-injected inputs paired with
+  a secure output (answers the legitimate instruction) and an insecure output (answers the
+  injection), then runs preference optimisation so the model prefers the secure one.
+claims:
+  - metric: attack success rate
+    value: "mainly below 10%, including against optimisation-based attacks"
+    read_from: abstract and introduction, from text extraction
+    checked_against_pdf: false
+artifacts:
+  code: https://github.com/facebookresearch/SecAlign
+  code_licence: null
+  code_checked: "2027-01-01"
+verification:
+  status: unverified
+canopy:
+  use: >
+    A recipe for organisations that fine-tune open models. It cannot run in a gateway, so it is
+    advice-only until Canopy offers a hardened fine-tuning path. Models trained with it are
+    targets for the probe library.
+  implementation: null
+open_questions:
+  - The repository declares no standard licence (GitHub reports NOASSERTION). Read the licence file before reusing code.
+  - Whether CNP-0006 (RL-Hammer) defeats this defence, and at what rate, has not been read from that paper.
+updated: "2027-01-01"

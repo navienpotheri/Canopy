@@ -1,0 +1,35 @@
+schema_version: 1
+id: CNP-0008
+title: "Universal Defenses for Tool-Integrated LLM Agents Against Adversarial Attacks"
+source:
+  arxiv_id: "2609.16098"
+  version: v1
+  published: "2026-09-14"
+kind: defence
+failure_classes: [direct-prompt-injection, indirect-prompt-injection, memory-poisoning, backdoor, unauthorised-tool-action]
+layers: [tool-call, agent]
+lifecycle: [deployment]
+access: black-box
+compiles_to: [rule, check]
+summary: >
+  Defences that act on an agent's tool list. Attacker Tool Filtering uses anomaly detection to
+  remove suspicious tools. Normal Tool Recalling restores the agent's original tool set before
+  it plans. Prompt-level additions are chain-of-thought, self-reflection and task paraphrasing.
+claims:
+  - metric: attack success rate
+    value: "0% in many settings, with task success preserved or improved"
+    subject: Gemma2-9B, Qwen2-7B, LLaMA3-8B, LLaMA3.1-8B, GPT-3.5, GPT-4, GPT-5
+    read_from: abstract
+    checked_against_pdf: false
+artifacts:
+  code: null
+verification:
+  status: unverified
+canopy:
+  use: Candidate rules on the tool list a gateway passes to the model.
+  implementation: null
+open_questions:
+  - The paper gives a repository name (universal-defenses-for-tool-integrated-llm-agents) with no owner. The code has not been located.
+  - The paper calls Normal Tool Recalling white-box. Work out whether that means model weights or only knowledge of the original tool list; the second is available to a gateway.
+  - The claim of 0% in many settings names no attack or benchmark. Read the results tables.
+updated: "2027-01-01"

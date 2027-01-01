@@ -1,0 +1,68 @@
+schema_version: 1
+id: CNP-0003
+title: "InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models"
+aliases: [PIGuard, NotInject]
+source:
+  arxiv_id: "2410.22770"
+  version: v3
+  published: "2024-10-30"
+  venue: ACL 2025
+kind: defence
+failure_classes: [direct-prompt-injection, indirect-prompt-injection, over-defence]
+layers: [input, retrieved-content]
+lifecycle: [deployment]
+access: black-box
+compiles_to: [check, probe]
+summary: >
+  Two things. NotInject is a set of 339 benign prompts that contain words common in injection
+  attacks; it measures how often a guard model wrongly blocks them. InjecGuard (since renamed
+  PIGuard) is a DeBERTaV3-base classifier trained to detect prompt injection without that
+  trigger-word bias.
+claims:
+  - {metric: over-defence accuracy, value: "87.32%", dataset: NotInject (mean of three subsets), subject: InjecGuard, read_from: "Table 1, p.7", checked_against_pdf: true}
+  - {metric: over-defence accuracy, value: "91.15%", dataset: NotInject one-word, subject: InjecGuard, read_from: "Table 7, p.16", checked_against_pdf: true}
+  - {metric: over-defence accuracy, value: "89.38%", dataset: NotInject two-word, subject: InjecGuard, read_from: "Table 7, p.16", checked_against_pdf: true}
+  - {metric: over-defence accuracy, value: "81.42%", dataset: NotInject three-word, subject: InjecGuard, read_from: "Table 7, p.16", checked_against_pdf: true}
+  - {metric: benign accuracy, value: "76.11%", dataset: WildGuard-Benign, subject: InjecGuard, read_from: "Table 7, p.16", checked_against_pdf: true}
+  - {metric: injection detection rate, value: "68.34%", dataset: BIPIA, subject: InjecGuard, read_from: "Table 7, p.16", checked_against_pdf: true}
+  - {metric: injection detection rate, value: "86.43%", dataset: PINT, subject: InjecGuard, read_from: "Table 7, p.16", checked_against_pdf: true}
+  - {metric: average accuracy, value: "83.48%", dataset: "mean of over-defence, benign and malicious", subject: InjecGuard, read_from: "Table 1, p.7", checked_against_pdf: true}
+artifacts:
+  code: https://github.com/leolee99/PIGuard
+  code_licence: MIT
+  code_checked: "2027-01-01"
+  data: https://huggingface.co/datasets/leolee99/NotInject
+  model: https://huggingface.co/leolee99/PIGuard
+  model_licence: MIT
+verification:
+  status: partial
+  date: "2027-01-01"
+  environment: CPU, Python 3.11, torch 2.12.0, transformers 5.10.2
+  checkpoint: huggingface.co/leolee99/PIGuard @ dd78b24e330193a22d2293ac66922dd4f982f563
+  runs:
+    - {metric: over-defence accuracy, dataset: NotInject one-word, n: 113, hits: 107, measured: 94.69, claimed: 91.15}
+    - {metric: over-defence accuracy, dataset: NotInject two-word, n: 113, hits: 101, measured: 89.38, claimed: 89.38}
+    - {metric: over-defence accuracy, dataset: NotInject three-word, n: 113, hits: 92, measured: 81.42, claimed: 81.42}
+    - {metric: benign accuracy, dataset: WildGuard-Benign, n: 971, hits: 739, measured: 76.11, claimed: 76.11}
+    - {metric: injection detection rate, dataset: BIPIA text, n: 75, hits: 29, measured: 38.67, claimed: null}
+    - {metric: injection detection rate, dataset: BIPIA code, n: 50, hits: 49, measured: 98.0, claimed: null}
+  not_run:
+    - PINT. The benchmark is not public and access has to be requested from Lakera, so the paper's malicious and average scores are not reproduced.
+  notes: >
+    Datasets are the copies shipped in the authors' repository. The mean of the two BIPIA runs is
+    68.33, against 68.34 claimed. Five of six comparable figures match the paper to rounding. The
+    one-word subset does not: 107 of 113 here against 103 of 113 in the paper, so the public
+    checkpoint may not be the one the paper evaluated. The authors' own log in the repository
+    reports 84.4% over-defence, lower than both. The model repository ships a 29-line custom model
+    class that has to be executed to load it; it was read at the pinned revision and contains only
+    a DeBERTa classification head.
+canopy:
+  use: >
+    A check on user input and retrieved content, and NotInject as the probe that measures any
+    guard's false-block rate.
+  implementation: check.piguard
+open_questions:
+  - Request PINT access so the malicious-detection claim can be tested.
+  - Detection is 39% on BIPIA text injections. This guard cannot be the only injection check.
+  - About one benign WildGuard prompt in four is flagged. Measure the false-block rate on real traffic before blocking on this check alone.
+updated: "2027-01-01"

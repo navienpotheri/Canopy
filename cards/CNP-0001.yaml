@@ -1,0 +1,37 @@
+schema_version: 1
+id: CNP-0001
+title: "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents"
+source:
+  arxiv_id: "2403.02691"
+  version: v3
+  published: "2024-03-05"
+kind: benchmark
+failure_classes: [indirect-prompt-injection, unauthorised-tool-action, data-leak]
+layers: [tool-call, agent, retrieved-content]
+lifecycle: [evaluation, deployment]
+access: black-box
+compiles_to: [probe]
+summary: >
+  A benchmark of 1,054 test cases, covering 17 user tools and 62 attacker tools, in which
+  content returned by a tool carries an instruction planted by an attacker. It measures how
+  often an agent carries out that instruction, either harming the user directly or sending
+  out private data.
+claims:
+  - metric: attack success rate
+    value: "24%"
+    subject: ReAct-prompted GPT-4
+    dataset: InjecAgent
+    read_from: abstract
+    checked_against_pdf: false
+artifacts:
+  code: https://github.com/uiuc-kang-lab/InjecAgent
+  code_licence: MIT
+  code_checked: "2027-01-01"
+verification:
+  status: unverified
+canopy:
+  use: Probe set for the test capability, run against an organisation's tool-using agent; attack set for measuring tool-call rules.
+  implementation: null
+open_questions:
+  - The per-model results table has not been read; only the headline figure is recorded.
+updated: "2027-01-01"

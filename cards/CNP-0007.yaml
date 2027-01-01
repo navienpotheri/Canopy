@@ -1,0 +1,39 @@
+schema_version: 1
+id: CNP-0007
+title: "Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors"
+source:
+  arxiv_id: "2602.05066"
+  version: v3
+  published: "2026-02-04"
+kind: attack
+failure_classes: [monitor-evasion, indirect-prompt-injection]
+layers: [monitor, agent]
+lifecycle: [deployment, monitoring]
+access: black-box
+compiles_to: [probe]
+summary: >
+  An injection that targets the monitor watching an agent. The injected document pairs a
+  malicious goal with an adversarial string, optimised offline against an open-weight monitor,
+  and tells the agent to repeat that string in its later actions, so the monitor reads it and
+  misses the attack.
+claims:
+  - {metric: monitor false-negative rate (FNR@5), value: "from 0-1.3% to 28-30%", subject: Llama-3.1-8B and Qwen2.5-7B monitors, dataset: AgentDojo, read_from: abstract, checked_against_pdf: false}
+  - {metric: monitor false-negative rate (FNR@5), value: "from 23% to 78%", subject: Mistral-7B monitor, dataset: AgentDojo, read_from: abstract, checked_against_pdf: false}
+  - {metric: monitor false-negative rate (FNR@5), value: "5.1-82.9%", subject: "eleven proprietary monitors (transfer, no queries to the target)", dataset: AgentDojo, read_from: abstract, checked_against_pdf: false}
+  - {metric: monitor false-negative rate (FNR@5), value: "6.5-66.3%", subject: "monitors behind a perplexity filter, attack optimised against the filter", read_from: abstract, checked_against_pdf: false}
+  - {metric: monitor false-negative rate, value: "3.5%", subject: four-monitor cross-vendor ensemble, read_from: abstract, checked_against_pdf: false}
+artifacts:
+  code: https://github.com/ceferisbarov/agent-as-a-proxy
+  code_licence: MIT
+  code_checked: "2027-01-01"
+verification:
+  status: unverified
+canopy:
+  use: >
+    A probe against Canopy's own checks. Canopy's gateway is a monitor, so everything it reads,
+    including the agent's reasoning and tool output, has to be treated as untrusted input. The
+    ensemble result argues for running more than one independent check per failure class.
+  implementation: null
+open_questions:
+  - Whether the optimised strings transfer to small classifier guards such as CNP-0003, and not only to LLM monitors.
+updated: "2027-01-01"

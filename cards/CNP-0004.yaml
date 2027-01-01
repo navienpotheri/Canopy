@@ -1,0 +1,41 @@
+schema_version: 1
+id: CNP-0004
+title: "Defending against Indirect Prompt Injection by Instruction Detection"
+aliases: [InstructDetector]
+source:
+  arxiv_id: "2505.06311"
+  version: v2
+  published: "2025-05-08"
+kind: defence
+failure_classes: [indirect-prompt-injection]
+layers: [retrieved-content]
+lifecycle: [deployment]
+access: unresolved
+compiles_to: [check]
+summary: >
+  Detects whether a retrieved document contains an instruction, using the hidden states and
+  gradients of intermediate layers of a language model as features. Documents that carry
+  instructions are removed before they reach the model.
+claims:
+  - metric: attack success rate
+    value: "reduced to near zero (exact figure not recovered from text extraction)"
+    read_from: abstract
+    checked_against_pdf: false
+artifacts:
+  code: https://github.com/MYVAE/Instruction-detection
+  code_licence: null
+  code_checked: "2027-01-01"
+verification:
+  status: unverified
+canopy:
+  use: Candidate check on retrieved documents in retrieval-augmented deployments.
+  implementation: null
+open_questions:
+  - >
+    Access. The features come from a model's hidden states and gradients. If the detector can be a
+    separate open model that Canopy runs, the method is black-box with respect to the protected
+    model and works for everyone. If it must be the protected model itself, it reaches only
+    organisations running open weights. Read the method section to settle this.
+  - Read the headline result and the detection accuracy from the PDF.
+  - Repository licence not confirmed.
+updated: "2027-01-01"

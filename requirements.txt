@@ -1,0 +1,7 @@
+# Cards, registry and coverage map
+pyyaml==6.0.2
+jsonschema==4.26.0
+
+# Running checks (versions the recorded measurements were taken with)
+torch==2.12.0
+transformers==5.10.2

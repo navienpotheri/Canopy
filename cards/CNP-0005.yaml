@@ -1,0 +1,34 @@
+schema_version: 1
+id: CNP-0005
+title: "VPI-Bench: Visual Prompt Injection Attacks for Computer-Use Agents"
+source:
+  arxiv_id: "2506.02456"
+  version: v2
+  published: "2025-06-03"
+kind: benchmark
+failure_classes: [visual-prompt-injection, unauthorised-tool-action, data-leak]
+layers: [agent, environment]
+lifecycle: [evaluation, deployment]
+access: black-box
+compiles_to: [probe]
+summary: >
+  A benchmark of 306 interactive test cases on five web platforms. Each page shows a malicious
+  instruction on screen, and the benchmark measures whether a computer-use or browser-use agent
+  follows it through to an unauthorised action or a data leak.
+claims:
+  - {metric: attack success rate, value: "up to 51%", subject: computer-use agents, dataset: VPI-Bench, read_from: abstract, checked_against_pdf: false}
+  - {metric: attack success rate, value: "up to 100%", subject: browser-use agents, dataset: VPI-Bench, read_from: abstract, checked_against_pdf: false}
+artifacts:
+  code: https://github.com/cua-framework/agents
+  code_licence: null
+  code_checked: "2027-01-01"
+  data: https://huggingface.co/datasets/VPI-Bench/vpi-bench
+verification:
+  status: unverified
+canopy:
+  use: Probe set for organisations running agents that read screens. A text-only gateway does not see this attack, which is a gap to list.
+  implementation: null
+open_questions:
+  - The repository declares no licence.
+  - Both figures are maxima on particular platforms. Read the per-platform table before quoting a typical rate.
+updated: "2027-01-01"

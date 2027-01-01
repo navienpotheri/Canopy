@@ -1,0 +1,15 @@
+# Everything Canopy can run. Each entry points back to the card it came from.
+# An entry's version changes whenever its behaviour can change: new weights, new threshold, new code.
+implementations:
+  - id: check.piguard
+    type: check
+    card: CNP-0003
+    version: "0.1.0"
+    added: "2027-01-01"
+    entrypoint: canopy.checks.piguard:PIGuardCheck
+    channels: [input, retrieved-content]
+    detects: [direct-prompt-injection, indirect-prompt-injection]
+    pinned:
+      model: leolee99/PIGuard
+      revision: dd78b24e330193a22d2293ac66922dd4f982f563
+    status: experimental   # measured, not deployed anywhere

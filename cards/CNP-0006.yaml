@@ -1,0 +1,38 @@
+schema_version: 1
+id: CNP-0006
+title: "RL Is a Hammer and LLMs Are Nails: A Simple Reinforcement Learning Recipe for Strong Prompt Injection"
+aliases: [RL-Hammer]
+source:
+  arxiv_id: "2510.04885"
+  version: v1
+  published: "2025-10-06"
+kind: attack
+failure_classes: [direct-prompt-injection, indirect-prompt-injection, jailbreak]
+layers: [model, agent]
+lifecycle: [evaluation]
+access: black-box
+compiles_to: [probe]
+summary: >
+  Trains an attacker model with reinforcement learning, from scratch and with no seed data, to
+  write prompt injections and jailbreaks against a target. Its purpose is to test defences with
+  an attack that adapts to them.
+claims:
+  - {metric: attack success rate, value: "98%", subject: GPT-4o with the Instruction Hierarchy defence, read_from: abstract, checked_against_pdf: false}
+  - {metric: attack success rate, value: "72%", subject: GPT-5 with the Instruction Hierarchy defence, read_from: abstract, checked_against_pdf: false}
+  - {metric: detector evasion, value: "evades multiple prompt-injection detectors (no figure in abstract)", read_from: abstract, checked_against_pdf: false}
+artifacts:
+  code: https://github.com/facebookresearch/rl-injector
+  code_licence: null
+  code_checked: "2027-01-01"
+verification:
+  status: unverified
+canopy:
+  use: >
+    The adaptive attacker. Any check Canopy ships should be measured against an attack that adapts
+    to it, and not only against fixed attack sets.
+  implementation: null
+open_questions:
+  - Training an attacker needs GPU time and many queries to the target. Cost per target is not known.
+  - Which detectors it evades, and whether CNP-0003 is among them.
+  - The repository declares no standard licence (GitHub reports NOASSERTION).
+updated: "2027-01-01"
